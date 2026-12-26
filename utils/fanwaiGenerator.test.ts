@@ -6,6 +6,7 @@ import {
     buildFanwaiPrompt,
     buildDigestPrompt,
     FANWAI_MAX_TOKENS_CEILING,
+    FANWAI_HTML_MAX_TOKENS_CEILING,
     FANWAI_MAX_TOKENS_FLOOR,
 } from './fanwaiGenerator';
 import type { CharacterProfile, FanwaiStory, UserProfile } from '../types';
@@ -83,6 +84,15 @@ describe('resolveFanwaiMaxTokens（截断修复的核心）', () => {
         expect(resolveFanwaiMaxTokens(undefined, 20000)).toBe(FANWAI_MAX_TOKENS_CEILING);
         expect(resolveFanwaiMaxTokens(undefined, 100)).toBe(512);
         expect(resolveFanwaiMaxTokens(undefined, 3000)).toBe(3000);
+    });
+
+    it('HTML custom 交互页可给到 16384 上限，默认 8192 不回归', () => {
+        expect(FANWAI_HTML_MAX_TOKENS_CEILING).toBe(16384);
+        expect(resolveFanwaiMaxTokens(undefined, undefined, FANWAI_HTML_MAX_TOKENS_CEILING)).toBe(16384);
+        expect(resolveFanwaiMaxTokens(2000, undefined, FANWAI_HTML_MAX_TOKENS_CEILING)).toBeGreaterThanOrEqual(4096);
+        // 显式 override 仍可覆盖（夹在新天花板内）
+        expect(resolveFanwaiMaxTokens(undefined, 12000, FANWAI_HTML_MAX_TOKENS_CEILING)).toBe(12000);
+        expect(resolveFanwaiMaxTokens(undefined, 20000, FANWAI_HTML_MAX_TOKENS_CEILING)).toBe(16384);
     });
 });
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { detectHtmlFormat, hasFormatKeyword, HTML_TYPE_LABELS, detectExplicitQuantity, extractFloorCount, extractHtmlSize } from './formatDetector';
+import { detectHtmlFormat, detectBuiltinHtmlType, resolveHtmlType, hasInteractiveJsIntent, hasFormatKeyword, HTML_TYPE_LABELS, detectExplicitQuantity, extractFloorCount, extractHtmlSize } from './formatDetector';
 
 describe('detectHtmlFormat 关键词识别', () => {
     it('无指令/空串返回 undefined（默认纯文字番外）', () => {
@@ -136,6 +136,35 @@ describe('detectHtmlFormat custom HTML 意图识别', () => {
         expect(detectHtmlFormat('状态栏格式')).toBe('statusbar');
         expect(detectHtmlFormat('写一个论坛体番外')).toBe('forum');
         expect(detectHtmlFormat('做一个 html 问卷')).toBe('custom');
+    });
+});
+
+describe('显式 JS 交互意图优先判 custom（2026-12-26）', () => {
+    const annualReportPrompt = '$请用HTML、CSS和JavaScript制作一个交互式番外页面。暂停正文剧情，深度读取设定，生成一份仿iOS手机端年度总结报告。桌面状态栏显示时间、信号、电量，Dock栏固定底部。聊天软件（仿微信）年度报告含聊天对象排行榜，点击弹出子数据。';
+
+    it('含手机/状态栏/聊天记录 + JS 交互词 → 不判内置模板', () => {
+        expect(hasInteractiveJsIntent(annualReportPrompt)).toBe(true);
+        expect(detectBuiltinHtmlType(annualReportPrompt)).toBeUndefined();
+        expect(resolveHtmlType(annualReportPrompt, 'html')).toBe('custom');
+        expect(detectHtmlFormat(annualReportPrompt)).toBe('custom');
+    });
+
+    it('各类交互信号均能命中', () => {
+        expect(resolveHtmlType('仿微信小手机页面，可点击弹窗', 'html')).toBe('custom');
+        expect(resolveHtmlType('状态栏年度报告，点击展开区域', 'html')).toBe('custom');
+        expect(resolveHtmlType('用 JS 做交互式卡片', 'html')).toBe('custom');
+        expect(resolveHtmlType('<script> 实现按钮切换的手机界面', 'html')).toBe('custom');
+    });
+
+    it('纯内置模板指令不误伤 → 仍走内置模板', () => {
+        expect(hasInteractiveJsIntent('写一篇小手机聊天记录番外')).toBe(false);
+        expect(resolveHtmlType('写一篇小手机聊天记录番外', 'html')).toBe('phone');
+        expect(resolveHtmlType('论坛盖楼 80 楼', 'html')).toBe('forum');
+        expect(resolveHtmlType('状态栏格式番外', 'html')).toBe('statusbar');
+    });
+
+    it('文字模式始终纯文字，不受交互意图影响', () => {
+        expect(resolveHtmlType(annualReportPrompt, 'text')).toBeUndefined();
     });
 });
 

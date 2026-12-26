@@ -52,12 +52,43 @@ const CUSTOM_HTML_WORDS = [
 ];
 
 /**
+ * 显式 JS / 交互意图信号（2026-12-26）。
+ * 命中时即便指令同时含「手机 / 聊天记录 / 状态栏」等内置模板关键词，也判为 custom：
+ * 让 AI 自由生成带 JS 交互的完整 HTML，而不是套进「无 JS + 固定骨架」的内置静态模板。
+ * 例：「用 HTML+CSS+JavaScript 制作仿 iOS 手机端年度总结报告，可点击弹窗」。
+ * 只认较明确的信号，避免误伤纯内置模板指令（如「写一篇小手机聊天记录」）。
+ */
+const INTERACTIVE_JS_REGEX = [
+    /\bjavascript\b/i,
+    /\bjs\b/i,
+    /<script/i,
+    /onclick/i,
+    /addEventListener/i,
+    /交互式|可交互|交互页面|可点击|点击触发|点击弹出|点击展开|点击.*?(?:弹出|展开|切换|查看)/i,
+    /弹窗|弹出|展开区域|折叠面板|年度报告|年度总结|年度汇报/i,
+];
+
+/** 指令是否含「显式 JS / 交互」意图（被否定词否定的不算）。 */
+export function hasInteractiveJsIntent(worldSetting?: string): boolean {
+    const text = (worldSetting || '').trim();
+    if (!text) return false;
+    for (const rx of INTERACTIVE_JS_REGEX) {
+        const m = rx.exec(text);
+        if (m && !isNegated(text, m.index, m[0].length)) return true;
+    }
+    return false;
+}
+
+/**
  * 只检测内置三模板（phone/forum/statusbar），不含 custom 意图词。
  * 供「显式 HTML 模式」用：明确提到内置格式词才用预置模板，否则交给 AI 自由生成。
+ * 2026-12-26：若指令含显式 JS/交互意图，跳过内置模板（避免把「仿 iOS 手机年度报告」
+ * 这类自定义交互页误杀成静态小手机骨架）。
  */
 export function detectBuiltinHtmlType(worldSetting?: string): Exclude<FanwaiHtmlType, 'custom'> | undefined {
     const text = (worldSetting || '').trim();
     if (!text) return undefined;
+    if (hasInteractiveJsIntent(text)) return undefined;
     for (const k of KEYWORDS) {
         for (const w of k.words) {
             const idx = text.indexOf(w);

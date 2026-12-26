@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildTavernApiMessages, buildTavernSystemPrompt, TAVERN_DEFAULT_HISTORY_LIMIT } from './tavernEngine';
+import { FANWAI_BAN_WORDS } from './fanwai/banWords';
 import type { CharacterProfile, TavernMessage, UserProfile } from '../types';
 
 const char = { name: '小满', description: '温柔的咖啡师', systemPrompt: '说话轻声细语' } as CharacterProfile;
@@ -81,5 +82,21 @@ describe('酒馆引擎（P0）', () => {
         expect(p).toContain('主动代写');
         expect(p).toContain('篇幅');
         expect(p).toContain('华丽细腻');
+    });
+
+    it('语言红线：复用番外禁词唯一真源，且预设接管写作约定时仍生效', () => {
+        const p = buildTavernSystemPrompt(char, user);
+        expect(p).toContain('语言红线');
+        expect(p).toContain(FANWAI_BAN_WORDS[0]);
+        expect(p).toContain('痛苦不许音效化');
+        expect(p).toContain('不许事后清算式反诘');
+
+        // 预设接管内置写作约定时，禁词红线依旧在（硬性要求不受 presetOverridesStyle 影响）
+        const overridden = buildTavernSystemPrompt(char, user, {
+            presetText: '自定义写法',
+            presetOverridesStyle: true,
+        });
+        expect(overridden).toContain('语言红线');
+        expect(overridden).toContain(FANWAI_BAN_WORDS[0]);
     });
 });

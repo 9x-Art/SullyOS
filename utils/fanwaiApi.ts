@@ -18,7 +18,8 @@ export interface FanwaiApiCfg {
   model: string;
   /** 加在最前面、权重最大的自定义前置提示词（用户自填，想加什么自己写）。 */
   customPrefixPrompt: string;
-  /** 番外专属单次输出上限（可选）。不填走 resolveFanwaiMaxTokens 的自动档位（上限 8192）。
+  /** 番外专属单次输出上限（可选）。不填走 resolveFanwaiMaxTokens 的自动档位
+   *  （文字/内置模板上限 8192，HTML custom 交互页上限 16384）。
    *  填了原样透传，让高上限模型（16k/32k）能写更长的番外；低上限模型别填，否则 400。 */
   maxTokens?: number;
 }

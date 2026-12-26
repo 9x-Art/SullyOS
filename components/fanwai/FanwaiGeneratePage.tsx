@@ -1305,7 +1305,7 @@ export default function FanwaiGeneratePage({ char, userProfile, apiConfig, addTo
                                         <iframe
                                             title={`${generatedHtmlType || 'custom'} 番外预览`}
                                             srcDoc={`<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#F5F7FB;font-family:-apple-system,'PingFang SC',sans-serif;}*{box-sizing:border-box}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0;}</style></head><body>${generated}</body></html>`}
-                                            sandbox={isCustom ? 'allow-same-origin allow-scripts' : 'allow-same-origin'}
+                                            sandbox={isCustom ? 'allow-scripts' : 'allow-same-origin'}
                                             style={{ width: '100%', flex: 1, border: '1px solid #E5E5E5', borderRadius: 16, background: '#fff', display: 'block' }}
                                         />
                                     </div>

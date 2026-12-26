@@ -14,6 +14,7 @@ import {
     injectWorldbookDepthEntries, type ResolvedWorldbookEntry,
 } from './worldbook';
 import { buildTavernMarkerInstructions } from './tavernRules';
+import { FANWAI_BAN_BLOCK } from './fanwai/banWords';
 
 /** 酒馆会话默认历史带多少层楼（长文体比气泡吃 token，默认 30）。 */
 export const TAVERN_DEFAULT_HISTORY_LIMIT = 30;
@@ -132,6 +133,8 @@ export function buildTavernSystemPrompt(char: CharacterProfile, user: UserProfil
         ]),
         ...sessionBlock,
         extras.includeMarkers === false ? '' : buildTavernMarkerInstructions(),
+        // 语言红线（硬性）：复用番外唯一真源，无论是否启用预设/覆盖写作约定都生效，避免两份清单漂移
+        `### 语言红线（硬性要求，每一层楼都适用）\n${FANWAI_BAN_BLOCK.trim()}`,
     ].filter(Boolean).join('\n');
 }
 

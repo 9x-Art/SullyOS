@@ -57,14 +57,17 @@ export type SubApiConfig = FanwaiApiConfig;
  * 上限卡 8192 是为了兼容输出上限就是 8192 的常见模型（claude-3.5 等）——设更高会被 400 拒。
  */
 export const FANWAI_MAX_TOKENS_CEILING = 8192;
+/** HTML 交互番外（custom）专用上限：完整 HTML+CSS+JS 交互页远超普通文字番外，默认给到 16384。 */
+export const FANWAI_HTML_MAX_TOKENS_CEILING = 16384;
 export const FANWAI_MAX_TOKENS_FLOOR = 4096;
-export function resolveFanwaiMaxTokens(wordCount?: number, override?: number): number {
+/** ceiling 默认 8192（兼容不支持更高的模型）；HTML custom 调用时显式传 16384。 */
+export function resolveFanwaiMaxTokens(wordCount?: number, override?: number, ceiling = FANWAI_MAX_TOKENS_CEILING): number {
     if (typeof override === 'number' && override > 0) {
-        return Math.min(Math.max(Math.round(override), 512), FANWAI_MAX_TOKENS_CEILING);
+        return Math.min(Math.max(Math.round(override), 512), ceiling);
     }
-    if (!wordCount || wordCount <= 0) return FANWAI_MAX_TOKENS_CEILING;
+    if (!wordCount || wordCount <= 0) return ceiling;
     const needed = Math.ceil(wordCount * 1.8) + 512;
-    return Math.min(FANWAI_MAX_TOKENS_CEILING, Math.max(FANWAI_MAX_TOKENS_FLOOR, needed));
+    return Math.min(ceiling, Math.max(FANWAI_MAX_TOKENS_FLOOR, needed));
 }
 
 /** 文风预设。id 会被存进 FanwaiStory.style，用于拾光卡片渐变与展示。 */
@@ -700,17 +703,24 @@ export async function generateFanwai(
 
     try {
         // max_tokens 按字数档位给足（HTML 番外也要够长，同样按档位算、下限 4096）。
+        // HTML custom（JS 交互页）篇幅远超普通文字番外：上限默认提到 16384，
+        // 仍可被 api.maxTokens（番外专属设置）覆盖；其它模式保持 8192 防部分模型 400。
+        const isCustomHtml = htmlType === 'custom';
+        const htmlCeiling = isCustomHtml ? FANWAI_HTML_MAX_TOKENS_CEILING : undefined;
         const content = await callFanwaiLLMDetailed(prompt, api, {
             temperature: opts.randomMode ? 0.9 : 0.85,
             // 随机模式字数由 AI 自定（约 500~3000），按上限给；固定档位按字数推算。
-            maxTokens: resolveFanwaiMaxTokens(opts.randomMode ? undefined : opts.wordCount, api?.maxTokens),
+            maxTokens: resolveFanwaiMaxTokens(opts.randomMode ? undefined : opts.wordCount, api?.maxTokens, htmlCeiling),
+            maxTokensCeiling: htmlCeiling,
             meta: { appName: '番外生成', charId: char.id, charName: char.name, purpose: '番外小说生成' },
         });
         if (!content) return { ok: false, reason: 'empty' };
         if (htmlType) {
             // HTML 番外：剥离可能的 markdown 围栏（```html ... ```），并做超长截断防撑爆。
+            // custom 交互页放宽到 160000 字符，内置模板仍 60000。
             const stripped = stripFence(content.content);
-            const trimmed = stripped.length > 60000 ? stripped.slice(0, 60000) : stripped;
+            const cap = isCustomHtml ? 160000 : 60000;
+            const trimmed = stripped.length > cap ? stripped.slice(0, cap) : stripped;
             return { ok: true, content: trimmed, format: 'html', htmlType, truncated: content.truncated };
         }
         const qualityWarn = checkFanwaiQuality(content.content, opts.randomMode ? undefined : opts.wordCount);
@@ -732,6 +742,8 @@ interface CallFanwaiOptions {
     meta?: Record<string, unknown>;
     /** 单次输出上限；不传用 resolveFanwaiMaxTokens 的保底值 8192。 */
     maxTokens?: number;
+    /** 上限天花板；HTML custom 交互页传 16384，默认 8192。 */
+    maxTokensCeiling?: number;
 }
 
 /** 底层调用结果：正文 + 是否被服务端截断。 */
@@ -758,7 +770,11 @@ export async function callFanwaiLLMDetailed(
         return null;
     }
     const url = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
-    const maxTokens = resolveFanwaiMaxTokens(undefined, opts?.maxTokens ?? api?.maxTokens);
+    const maxTokens = resolveFanwaiMaxTokens(
+        undefined,
+        opts?.maxTokens ?? api?.maxTokens,
+        opts?.maxTokensCeiling,
+    );
     try {
         let data: any;
         if (stream) {

@@ -57,12 +57,3 @@ vitest.nest.config.ts.timestamp-*.mjs
 # Isolated Gradle USER_HOME used to build APK inside this sandbox
 # (avoids sandbox block on C:\Users\.gradle). Contains a copy of local caches.
 .gradle_home/
-
-# Local build caches & backups (never commit)
-.gradle-home-*/
-.gradle-user-home/
-_dist_bak_*/
-dist_bak_*/
-_bak_*/
-_*.log
-_*.txt

@@ -87,7 +87,7 @@ const FanwaiDetailView: React.FC<FanwaiDetailViewProps> = ({
                         <iframe
                             title={`${story.htmlType || 'custom'} 番外`}
                             srcDoc={`<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#F5F7FB;font-family:-apple-system,'PingFang SC',sans-serif;}*{box-sizing:border-box}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0;}</style></head><body>${story.content}</body></html>`}
-                            sandbox={story.htmlType === 'custom' ? 'allow-same-origin allow-scripts' : 'allow-same-origin'}
+                            sandbox={story.htmlType === 'custom' ? 'allow-scripts' : 'allow-same-origin'}
                             style={{ width: '100%', flex: 1, border: '1px solid #F0E4D2', borderRadius: 16, background: '#fff', display: 'block' }}
                         />
                     </div>
