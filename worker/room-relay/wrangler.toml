@@ -1,0 +1,48 @@
+name = "sullyos-room-relay"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+# SullyOS 联机房间中继 —— 多真人联机群聊的中转后端。
+#
+# 这是客户端联机功能的默认指向。部署后把地址填到 App 的
+# 「设置 → 联机 → 中继地址」（客户端 localStorage: sully_room_relay_base）。
+#
+# 部署：
+#   1) wrangler d1 create sullyos-room-relay     # 拿到 database_id
+#   2) 把 database_id 填到下面 [[d1_databases]]
+#   3) wrangler deploy
+#   （表结构 Worker 会自动建，加性、不破坏老数据；不必手动跑 schema.sql）
+#
+# Secrets（用 `wrangler secret put <名字>` 设置，别写进本文件）：
+#   ADMIN_TOKEN   管理员令牌；未配置则 /room/admin-* 一律 503 关闭
+#   RR_IP_SALT    限流哈希盐；用于不可逆化 IP，建议配置
+#
+# 路由到你的域名（二选一）：
+#   A. 单独部署本 worker，再在 Cloudflare 给 <域名>/rr/* 加一条 Route 指向它；
+#   B. 或把 src/index.ts 的 fetch 逻辑并进现有 worker（按 path 结尾匹配，与现有路由不冲突）。
+
+# 2026-09-11：workers.dev 在国内被 DNS 污染（解析到不相干 IP，直连超时），
+# 所以挂到她自己账号下的域名 chacha-memory.de5.net（已验证可达，解析到真 Cloudflare IP）。
+routes = [
+  { pattern = "chacha-memory.de5.net/rr/*", zone_name = "chacha-memory.de5.net" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sullyos-room-relay"
+database_id = "<填入你自己的 D1 database_id>"   # 用 `npx wrangler d1 create sullyos-room-relay` 获取
+
+# 群聊图片存储（上传换 URL 管线，P1）。
+# ⚠️ 需先在 Cloudflare 网页开通 R2（dash.cloudflare.com → R2 → Purchase/启用，免费额度即可，
+# 但账号要绑一张付款方式），再 `npx wrangler r2 bucket create sullyos-room-media`，
+# 然后取消下面两行注释并重新 deploy。未绑定期间媒体端点优雅降级 503，其余功能不受影响。
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "sullyos-room-media"
+
+# 可选环境变量（非密钥，可放这里）：
+[vars]
+RR_MAX_MEMBERS = "8"        # 单房间人数上限（3 真人房留足余量）
+RR_RATE_JOIN = "20"         # 每 IP 每分钟入房尝试上限
+RR_RATE_EVENTS = "240"      # 每 IP 每分钟发布事件条数上限（防刷屏）
+# 事件与成员名片的体积上限、房间 30 天过期等常量写在 src/guard.ts 里。

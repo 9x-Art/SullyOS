@@ -1,0 +1,24 @@
+/* 表情工坊 App 外壳（上游 #989，本地适配）。工坊本体样式在 components/character/stickerWorkshop.css。 */
+/* 外壳 App 容器 overflow-hidden，本页必须自己建滚动容器，否则角色列表超高被裁、滑不动。
+   height:100% 撑满父级 + overflow-y:auto 建滚动；sticky 头相对本容器吸顶。 */
+.sw-app { height: 100%; overflow-y: auto; background: linear-gradient(160deg, #faf7ff, #f3efe9); padding: 0 0 24px; }
+.sw-app-head { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px;
+  background: #fffdf9dd; border-bottom: 1px solid #ebe6f3; position: sticky; top: 0; z-index: 5; }
+.sw-app-head button { width: 38px; height: 38px; border: none; border-radius: 12px; background: #f2eefb;
+  color: #5b5278; font-size: 24px; line-height: 1; cursor: pointer; }
+.sw-app-head b { font-size: 16px; color: #3f3a57; }
+.sw-app-hint { margin: 16px; padding: 12px 14px; font-size: 12px; line-height: 1.7; color: #6b6484;
+  background: #f0ecfa; border-radius: 14px; }
+.sw-app-list { display: flex; flex-direction: column; gap: 8px; padding: 0 16px; }
+.sw-app-char { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; text-align: left;
+  border: 1px solid #e8e2f0; border-radius: 16px; background: #fff; cursor: pointer; }
+.sw-app-char:active { background: #f7f3ff; }
+.sw-app-avatar { width: 48px; height: 48px; flex: none; border-radius: 14px; overflow: hidden; background: #e9e3f5;
+  display: grid; place-items: center; color: #7b6fa3; font-weight: 700; }
+.sw-app-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.sw-app-char-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sw-app-char-meta strong { font-size: 14px; color: #3f3a57; }
+.sw-app-char-meta small { font-size: 11px; color: #938aa8; }
+.sw-app-empty { text-align: center; color: #938aa8; font-size: 13px; padding: 32px 0; }
+/* 工坊本体在独立 App 内铺满 */
+.sw-app > .pet-sticker-workshop, .sw-app > .pet-sticker-start { margin: 16px; }

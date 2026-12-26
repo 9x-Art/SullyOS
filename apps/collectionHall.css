@@ -1,0 +1,1742 @@
+:root {
+  --hall-ink: #40352f;
+  --hall-muted: #857669;
+  --hall-line: rgba(122, 103, 88, 0.18);
+  --hall-glass: rgba(255, 255, 255, 0.48);
+  --hall-paper: rgba(251, 247, 241, 0.94);
+  --hall-shadow: 0 18px 40px rgba(121, 101, 84, 0.12);
+  --hall-shadow-soft: 0 10px 24px rgba(121, 101, 84, 0.08);
+  --hall-gold: #b4946f;
+  --hall-bg-top: #f8f6f1;
+  --hall-bg-bottom: #efe7df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.collection-hall-app {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: var(--hall-ink);
+  background:
+    radial-gradient(circle at top, rgba(208, 225, 237, 0.72), transparent 32%),
+    radial-gradient(circle at 85% 18%, rgba(227, 211, 219, 0.54), transparent 22%),
+    linear-gradient(180deg, var(--hall-bg-top) 0%, #f3eee7 46%, var(--hall-bg-bottom) 100%);
+}
+
+.hall-screen {
+  min-height: 100%;
+  padding: 18px 16px 28px;
+}
+
+/* —— 分馆选择页：玻璃展柜底图 + 顶部白渐变罩 —— */
+.hall-role {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.3) 34%, rgba(255, 255, 255, 0.04) 62%),
+    url('https://img.baibai.cv/f/eXpdsn/Camera_XHS_17867234969601040g008322htmbcenk005ogov6641gtpv2csckg.jpg') center / cover no-repeat;
+}
+
+/* —— 情绪糖罐页：玻璃货架底图 + 顶部白渐变罩 —— */
+.hall-emotion {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.34) 36%, rgba(255, 255, 255, 0.05) 64%),
+    url('https://img.baibai.cv/f/GpMWCo/Screenshot_2026_0819_144434.png') center / cover no-repeat;
+}
+
+/* —— 收藏预览页（见面札记 / 私页集）：与情绪糖罐同底图 —— */
+.hall-preview {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.34) 36%, rgba(255, 255, 255, 0.05) 64%),
+    url('https://img.baibai.cv/f/GpMWCo/Screenshot_2026_0819_144434.png') center / cover no-repeat;
+}
+
+.hall-header {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hall-header--home {
+  align-items: center;
+}
+
+.hall-header-copy {
+  min-width: 0;
+  text-align: center;
+}
+
+.hall-header-copy h1 {
+  margin: 4px 0 0;
+  font-size: 30px;
+  line-height: 1.12;
+  font-weight: 600;
+}
+
+.hall-subtitle {
+  margin: 6px 0 0;
+  color: var(--hall-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 首页花体外语副标题 */
+.hall-subtitle--script {
+  margin-top: 8px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #a5836a;
+  transform: rotate(-1deg);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.hall-subtitle--cn {
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(133, 118, 105, 0.85);
+}
+
+.hall-kicker,
+.hall-section-kicker,
+.role-card-en-name,
+.role-card-index,
+.keepsake-meta {
+  margin: 0;
+  color: var(--hall-muted);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hall-header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: var(--hall-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  backdrop-filter: blur(12px);
+}
+
+.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.carousel-shell {
+  padding-top: 8px;
+}
+
+.carousel-track {
+  position: relative;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.role-card-shell {
+  position: absolute;
+  width: min(78vw, 320px);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+
+.role-card-glass {
+  border-radius: 28px;
+  padding: 12px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(244, 238, 231, 0.38));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--hall-shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* —— 亚克力手账角色卡 —— */
+.role-card-paper {
+  position: relative;
+  border-radius: 24px;
+  min-height: 452px;
+  overflow: hidden;
+  padding: 30px 20px 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 248, 0.14), rgba(255, 252, 248, 0.03)),
+    url('https://img.baibai.cv/f/EoMaIX/Camera_1040g0k031vt333behm005qeirh6ct90aonfj0rg.jpg') center / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.role-card-paper h2 {
+  margin: 10px 0 3px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #3b2f29;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.role-card-index {
+  align-self: flex-end;
+  color: rgba(90, 74, 62, 0.72);
+  font-family: 'DM Serif Display', serif;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+
+.role-card-en-name {
+  margin: 0;
+  color: rgba(90, 74, 62, 0.68);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-family: 'DM Serif Display', serif;
+}
+
+.role-card-portrait {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 12px;
+}
+
+/* 头像：磨砂玻璃环 + 渐变内圆 */
+.avatar-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 26px rgba(90, 70, 55, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(9px);
+}
+
+.avatar-ring .portrait-medallion {
+  width: 88px;
+  border-width: 2px;
+  border-color: rgba(255, 252, 247, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(122, 101, 88, 0.18);
+}
+
+/* 真实角色头像：圆形图片，与 medallion 同尺寸 */
+.portrait-image-wrap {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255, 252, 247, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 12px rgba(122, 101, 88, 0.18);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.role-card-copy {
+  margin: 0;
+  max-width: 240px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(64, 53, 47, 0.86);
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.portrait-medallion,
+.hero-medallion,
+.keepsake-cover-art {
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-medallion {
+  width: 164px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 4px solid rgba(255, 248, 242, 0.9);
+  box-shadow:
+    0 12px 30px rgba(122, 101, 88, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.portrait-medallion::before,
+.hero-medallion::before,
+.keepsake-cover-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.92), transparent 28%),
+    radial-gradient(circle at 50% 85%, rgba(91, 70, 58, 0.15), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(34, 28, 24, 0.18));
+}
+
+.portrait-medallion::after,
+.hero-medallion::after,
+.keepsake-cover-art::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 34%;
+  height: 22%;
+  border-radius: 999px 999px 48% 48%;
+  transform: translateX(-50%);
+  background: rgba(82, 69, 64, 0.26);
+  box-shadow:
+    0 54px 0 18px rgba(82, 69, 64, 0.24),
+    0 92px 0 40px rgba(82, 69, 64, 0.12);
+}
+
+/* 统计：纵向磨砂玻璃胶囊 */
+.role-card-stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 14px 0 0;
+}
+
+.role-card-stats div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(90, 70, 55, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.role-card-stats div::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--hall-gold);
+  box-shadow: 0 0 0 3px rgba(180, 148, 111, 0.18);
+  flex-shrink: 0;
+}
+
+.role-card-stats dt {
+  flex: 1;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: rgba(72, 60, 50, 0.72);
+}
+
+.role-card-stats dd {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1;
+  font-family: 'DM Serif Display', serif;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.carousel-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(132, 114, 99, 0.26);
+}
+
+.carousel-dots span.is-active {
+  width: 18px;
+  background: rgba(176, 147, 107, 0.82);
+}
+
+/* 首页花体法语脚注 */
+.hall-footnote--script {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 19px;
+  line-height: 1.2;
+  color: rgba(154, 127, 101, 0.78);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  transform: rotate(1deg);
+}
+
+.hall-footnote--script::before,
+.hall-footnote--script::after {
+  content: '✦';
+  margin: 0 10px;
+  font-size: 11px;
+  color: rgba(180, 148, 111, 0.6);
+  vertical-align: middle;
+}
+
+.preview-intro,
+.emotion-showcase {
+  border-radius: 26px;
+  padding: 18px;
+  background: rgba(255, 252, 248, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--hall-shadow-soft);
+  backdrop-filter: blur(14px);
+}
+
+/* 角色信息区：垂直居中的玻璃展柜头部 */
+.role-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 8px 0 24px;
+}
+
+.role-avatar-wrap {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 24px rgba(74, 85, 104, 0.1), inset 0 0 12px rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.role-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.role-avatar-wrap .hero-medallion {
+  width: 100%;
+  height: 100%;
+  border: none;
+  box-shadow: none;
+}
+
+.role-name {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: #4a5568;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  text-shadow: 0 2px 6px rgba(255, 255, 255, 1), 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+.role-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+  letter-spacing: 2px;
+  font-weight: 500;
+  color: #718096;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 1);
+}
+
+.preview-intro h2,
+.emotion-showcase-copy h2 {
+  margin: 8px 0 8px;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 500;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.preview-intro p,
+.emotion-showcase-copy p {
+  margin: 0;
+  color: rgba(64, 53, 47, 0.78);
+  font-size: 14px;
+  line-height: 1.7;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+/* 情绪糖罐页题词：意大利语花体（特异性需高于 .emotion-showcase-copy p） */
+.emotion-showcase-copy .emotion-showcase-script {
+  margin: 8px 0 0;
+  font-family: 'Caveat', cursive;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #a5836a;
+  transform: rotate(-1deg);
+}
+
+/* 预览页题词：古诗衬线 / 外语花体 */
+.preview-intro-script {
+  margin: 10px 0 2px;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  color: #a5836a;
+  transform: rotate(-1deg);
+}
+
+.preview-intro-script.is-cn {
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.preview-intro-script.is-script {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  letter-spacing: 0.02em;
+}
+
+/* 分馆列表：玻璃展柜单列 */
+.wing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wing-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  padding: 20px 22px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 30px rgba(74, 85, 104, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), transparent);
+  pointer-events: none;
+  border-radius: 24px 24px 0 0;
+}
+
+.wing-card:hover,
+.wing-card:active {
+  transform: translateY(-4px) scale(1.02);
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 16px 40px rgba(74, 85, 104, 0.12), inset 0 2px 4px rgba(255, 255, 255, 1);
+}
+
+.wing-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 1), 0 4px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.wing-card-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.wing-card-copy {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+}
+
+.wing-card-title {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: #4a5568;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wing-card-count {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a5836a;
+  font-family: 'Times New Roman', 'DM Serif Display', serif;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 3px 10px;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.wing-card-copy small {
+  color: rgba(74, 85, 104, 0.72);
+  font-size: 13px;
+  line-height: 1.65;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.emotion-showcase {
+  margin-bottom: 14px;
+}
+
+/* 玻璃糖罐货架：横向滚动 */
+.emotion-jar-row {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.emotion-jar-row::-webkit-scrollbar {
+  display: none;
+}
+
+.emotion-jar-row .emotion-bottle {
+  scroll-snap-align: start;
+}
+
+/* 微缩玻璃糖罐（玻璃货架） */
+.emotion-bottle {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 圆润玻璃糖罐（同入罐动画糖罐，缩小版） */
+.emotion-jar {
+  position: relative;
+  width: 92px;
+  height: 120px;
+  display: block;
+}
+
+.emotion-jar-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 92px;
+  height: 86px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0.22));
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  box-shadow:
+    inset -7px -10px 18px rgba(160, 140, 120, 0.15),
+    inset 8px 8px 14px rgba(255, 255, 255, 0.9),
+    0 16px 26px rgba(120, 100, 80, 0.12);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.emotion-jar-body::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  width: 12px;
+  height: 48px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  filter: blur(1px);
+}
+
+.emotion-jar-neck {
+  position: absolute;
+  bottom: 82px;
+  left: 50%;
+  margin-left: -20px;
+  width: 40px;
+  height: 12px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 6px;
+  box-shadow: inset 0 3px 6px rgba(255, 255, 255, 1), 0 3px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* 玫瑰金拧盖 */
+.emotion-jar-lid {
+  position: absolute;
+  bottom: 91px;
+  left: 50%;
+  margin-left: -20px;
+  width: 40px;
+  height: 13px;
+  background: linear-gradient(to bottom, #f9e1d9 0%, #e0b4a4 40%, #c48b79 100%);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(160, 90, 70, 0.35),
+    0 -2px 4px rgba(120, 80, 60, 0.12);
+}
+
+.emotion-jar-lid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent 3px, rgba(0, 0, 0, 0.07) 3px, rgba(0, 0, 0, 0.07) 5px);
+}
+
+/* 罐内糖果：带糖纸 accent 小糖 */
+.emotion-jar-candies {
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  right: 4px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2px;
+  z-index: 2;
+}
+
+.emotion-jar-candy {
+  position: relative;
+  width: 24px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emotion-jar-candy .core {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.emotion-jar-candy .core::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 5px;
+  height: 3px;
+  background: rgba(255, 255, 255, 1);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  z-index: 5;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
+
+.emotion-jar-candy .core::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.6) 23%, transparent 26%);
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.8);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.emotion-jar-candy .tail {
+  position: absolute;
+  width: 14px;
+  height: 18px;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgba(120, 100, 80, 0.15));
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.8) 10%, transparent 25%),
+    repeating-linear-gradient(60deg, transparent 0, transparent 2px, rgba(255, 255, 255, 0.85) 3px, rgba(255, 255, 255, 0.25) 4px, transparent 5px),
+    var(--tail-tint, rgba(255, 255, 255, 0));
+}
+
+.emotion-jar-candy .tail.left {
+  left: 0;
+  clip-path: polygon(0 8%, 18% 30%, 0 50%, 18% 70%, 0 92%, 72% 58%, 100% 52%, 100% 48%, 72% 42%);
+}
+
+.emotion-jar-candy .tail.right {
+  right: 0;
+  clip-path: polygon(100% 8%, 82% 30%, 100% 50%, 82% 70%, 100% 92%, 28% 58%, 0% 52%, 0% 48%, 28% 42%);
+}
+
+/* 罐标签（罐名 + 数量） */
+.emotion-jar-label {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.emotion-jar-label strong {
+  font-size: 14px;
+  line-height: 1.2;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  color: #4a5568;
+}
+
+.emotion-jar-label small {
+  font-size: 11px;
+  color: #a5836a;
+  font-family: 'Times New Roman', 'DM Serif Display', serif;
+  line-height: 1.2;
+}
+
+.emotion-bottle:hover,
+.emotion-bottle.is-active {
+  transform: translateY(-6px);
+}
+
+.emotion-tag-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  margin-bottom: 14px;
+}
+
+.emotion-tag {
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  background: rgba(255, 251, 247, 0.72);
+  color: var(--hall-ink);
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: var(--hall-shadow-soft);
+}
+
+.emotion-tag span {
+  font-size: 14px;
+  line-height: 1.2;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.emotion-tag small {
+  font-size: 11px;
+  line-height: 1;
+  color: var(--hall-muted);
+}
+
+.emotion-tag.is-active {
+  border-color: rgba(180, 148, 111, 0.42);
+  background: rgba(255, 249, 242, 0.92);
+}
+
+/* 玻璃分页 Tabs */
+.owner-tab-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.owner-tab {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 16px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--hall-muted);
+  transition: all 0.3s;
+}
+
+.owner-tab small {
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.75;
+  font-family: 'Times New Roman', 'DM Serif Display', serif;
+}
+
+.owner-tab.is-active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #a5836a;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(121, 101, 84, 0.1);
+}
+
+.keepsake-list {
+  display: grid;
+  gap: 14px;
+}
+
+.keepsake-list--dense {
+  margin-top: 16px;
+}
+
+/* 收藏卡片：纵向玻璃卡片，左侧 accent 色条 */
+.keepsake-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 24px;
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(121, 101, 84, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+}
+
+.keepsake-card::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: rgba(165, 131, 106, 0.45);
+}
+
+/* meta：类型 + 日期 */
+.keepsake-meta {
+  display: flex;
+  align-items: center;
+}
+
+.keepsake-kind {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #a5836a;
+  font-weight: 600;
+}
+
+.keepsake-kind::after {
+  content: '·';
+  margin-left: 8px;
+  color: rgba(133, 118, 105, 0.5);
+}
+
+.keepsake-date {
+  margin-left: 8px;
+  font-size: 12px;
+  color: rgba(133, 118, 105, 0.75);
+  font-family: 'Times New Roman', 'DM Serif Display', serif;
+}
+
+/* 主内容：收藏的句子/对话 */
+.keepsake-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #4a5568;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  white-space: pre-line;
+}
+
+.keepsake-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.keepsake-tags span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 249, 242, 0.9);
+  border: 1px solid rgba(180, 148, 111, 0.22);
+  color: #a5836a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.keepsake-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(180, 148, 111, 0.2);
+  background: rgba(255, 249, 242, 0.72);
+  color: rgba(64, 53, 47, 0.8);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.keepsake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.keepsake-action {
+  border: 1px solid rgba(180, 148, 111, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 251, 247, 0.85);
+  color: var(--hall-ink);
+  padding: 7px 11px;
+  font-size: 12px;
+  line-height: 1.2;
+  box-shadow: var(--hall-shadow-soft);
+}
+
+.keepsake-action.danger {
+  border-color: rgba(190, 94, 94, 0.24);
+  color: #a34f56;
+}
+
+/* 空状态 */
+.keepsake-copy {
+  min-width: 0;
+}
+
+.keepsake-copy h3 {
+  margin: 8px 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.keepsake-copy p {
+  margin: 0;
+  color: rgba(64, 53, 47, 0.78);
+  font-size: 13px;
+  line-height: 1.7;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+/* 可展开收藏卡片（见面札记 / 私页集预览）：收起时一张卡片，点开才显示描述 */
+.keepsake-card--expandable {
+  padding: 14px 16px;
+  gap: 0;
+}
+
+.keepsake-card-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.keepsake-title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #4a5568;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  padding-right: 36px;
+}
+
+.keepsake-toggle {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(180, 148, 111, 0.3);
+  color: #a5836a;
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.3s;
+}
+
+.keepsake-card--expandable.is-open .keepsake-toggle {
+  transform: rotate(180deg);
+}
+
+/* 删除按钮（卡片右上角） */
+.keepsake-delete {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(190, 94, 94, 0.28);
+  background: rgba(255, 247, 247, 0.85);
+  color: #a34f56;
+  font-size: 13px;
+  line-height: 1;
+  z-index: 3;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.keepsake-delete:hover,
+.keepsake-delete:active {
+  background: #a34f56;
+  color: #fff;
+}
+
+/* 展开的对话轮次 */
+.keepsake-lines {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(180, 148, 111, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.keepsake-line {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.keepsake-line-who {
+  flex-shrink: 0;
+  min-width: 56px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(204, 216, 205, 0.6);
+  color: #55705a;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  text-align: center;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.keepsake-line-who.tone-rose {
+  background: rgba(228, 198, 206, 0.62);
+  color: #8a5b66;
+}
+
+.keepsake-line-who.tone-blue {
+  background: rgba(198, 216, 229, 0.64);
+  color: #55708a;
+}
+
+.keepsake-line-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4a5568;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.keepsake-line-full {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4a5568;
+  font-family: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif;
+  white-space: pre-line;
+}
+
+/* 渲染后的 HTML 收藏 */
+.keepsake-html {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4a5568;
+  overflow-x: auto;
+}
+
+.keepsake-html > *:first-child {
+  margin-top: 0;
+}
+
+.keepsake-html > *:last-child {
+  margin-bottom: 0;
+}
+
+.keepsake-html img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.keepsake-editor {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 252, 248, 0.74);
+}
+
+.keepsake-editor label {
+  display: grid;
+  gap: 6px;
+  color: var(--hall-muted);
+  font-size: 12px;
+}
+
+.keepsake-editor textarea,
+.keepsake-editor input {
+  width: 100%;
+  border: 1px solid rgba(180, 148, 111, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--hall-ink);
+  padding: 9px 10px;
+  font: inherit;
+  resize: vertical;
+  outline: none;
+}
+
+.accent-rose .wing-card-icon,
+.accent-rose .keepsake-cover,
+.accent-rose .keepsake-card::before,
+.portrait-rose,
+.cover-rose {
+  background-color: rgba(228, 198, 206, 0.62);
+}
+
+.accent-blue .wing-card-icon,
+.accent-blue .keepsake-cover,
+.accent-blue .keepsake-card::before,
+.portrait-blue,
+.cover-blue {
+  background-color: rgba(198, 216, 229, 0.64);
+}
+
+.accent-sage .wing-card-icon,
+.accent-sage .keepsake-cover,
+.accent-sage .keepsake-card::before,
+.portrait-sage,
+.cover-sage {
+  background-color: rgba(204, 216, 205, 0.64);
+}
+
+.accent-cranberry .wing-card-icon,
+.accent-cranberry .keepsake-cover,
+.accent-cranberry .keepsake-card::before,
+.cover-cranberry {
+  background-color: rgba(205, 174, 180, 0.68);
+}
+
+.accent-teal .wing-card-icon,
+.accent-teal .keepsake-cover,
+.accent-teal .keepsake-card::before,
+.cover-teal {
+  background-color: rgba(186, 211, 210, 0.68);
+}
+
+.accent-neutral .wing-card-icon,
+.accent-neutral .keepsake-cover,
+.accent-neutral .keepsake-card::before {
+  background-color: rgba(200, 193, 186, 0.5);
+}
+
+.portrait-rose::before,
+.hero-medallion.portrait-rose::before,
+.cover-rose::before {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.92), transparent 28%),
+    radial-gradient(circle at 50% 85%, rgba(123, 82, 90, 0.12), transparent 30%),
+    linear-gradient(180deg, rgba(255, 247, 249, 0.34), rgba(89, 57, 64, 0.18));
+}
+
+.portrait-blue::before,
+.hero-medallion.portrait-blue::before,
+.cover-blue::before {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.94), transparent 28%),
+    radial-gradient(circle at 50% 85%, rgba(77, 90, 109, 0.14), transparent 30%),
+    linear-gradient(180deg, rgba(245, 249, 255, 0.34), rgba(59, 74, 88, 0.18));
+}
+
+.portrait-sage::before,
+.hero-medallion.portrait-sage::before,
+.cover-sage::before,
+.cover-teal::before {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.94), transparent 28%),
+    radial-gradient(circle at 50% 85%, rgba(77, 96, 84, 0.14), transparent 30%),
+    linear-gradient(180deg, rgba(247, 252, 247, 0.34), rgba(64, 83, 72, 0.18));
+}
+
+.cover-cranberry::before {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.92), transparent 28%),
+    radial-gradient(circle at 50% 85%, rgba(109, 71, 78, 0.14), transparent 30%),
+    linear-gradient(180deg, rgba(255, 247, 248, 0.34), rgba(92, 60, 67, 0.2));
+}
+
+.role-card-shell:not(.is-active) .role-card-paper,
+.role-card-shell:not(.is-active) .role-card-glass {
+  filter: saturate(0.82);
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid rgba(180, 148, 111, 0.52);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .hall-header-copy h1 {
+    font-size: 28px;
+  }
+
+  .carousel-track {
+    height: 500px;
+  }
+
+  .role-card-shell {
+    width: min(82vw, 308px);
+  }
+
+  .role-card-paper {
+    min-height: 434px;
+    padding: 24px 18px 18px;
+  }
+
+  .role-card-paper h2 {
+    font-size: 34px;
+  }
+
+  .portrait-medallion {
+    width: 150px;
+  }
+
+  .role-card-portrait {
+    margin: 10px 0 8px;
+  }
+
+  .avatar-ring {
+    width: 102px;
+    height: 102px;
+  }
+
+  .avatar-ring .portrait-medallion,
+  .portrait-image-wrap {
+    width: 78px;
+    height: 78px;
+  }
+
+  .wing-card {
+    padding: 16px 18px;
+  }
+
+  .emotion-jar {
+    transform: scale(0.9);
+    transform-origin: bottom center;
+  }
+
+  .keepsake-cover {
+    width: 82px;
+  }
+}
+
+@media (min-width: 768px) {
+  .collection-hall-app {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+/* ============================================================
+   情绪糖罐 · 入罐动画（JarDropOverlay）
+   纯 CSS keyframes：overlay 淡入 → 罐子弹入 → 盖子移开 →
+   糖果下落 → 盖子盖回 → 整体淡出。约 2.5s，mount 即播放一次。
+   ============================================================ */
+
+.jar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(248, 246, 241, 0.55);
+  backdrop-filter: blur(10px);
+  animation: jar-overlay-fade 0.4s ease forwards, jar-overlay-out 0.7s ease 3.3s forwards;
+}
+
+@keyframes jar-overlay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes jar-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.jar-scene {
+  position: relative;
+  width: 132px;
+  height: 182px;
+  animation: jar-scene-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes jar-scene-pop {
+  0% { transform: scale(0.6) translateY(40px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* 罐身（玻璃质感） */
+.jar-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 132px;
+  height: 122px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.2) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  box-shadow:
+    inset -10px -15px 25px rgba(160, 140, 120, 0.15),
+    inset 12px 12px 20px rgba(255, 255, 255, 0.9),
+    0 25px 40px rgba(120, 100, 80, 0.12);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.jar-body::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 18px;
+  height: 70px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  filter: blur(1px);
+}
+
+/* 罐口 */
+.jar-neck {
+  position: absolute;
+  bottom: 117px;
+  left: 50%;
+  margin-left: -30px;
+  width: 60px;
+  height: 18px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, 1), 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* 盖子容器与动作 */
+.jar-lid-wrapper {
+  position: absolute;
+  bottom: 133px;
+  left: 50%;
+  margin-left: -33px;
+  width: 66px;
+  height: 42px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.jar-lid-animator {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: center bottom;
+  animation: jar-lid-action 3.6s forwards;
+}
+
+@keyframes jar-lid-action {
+  0%, 34% { transform: translateY(-38px) translateX(-24px) rotate(-25deg); opacity: 1; }
+  52% { transform: translateY(0) translateX(0) rotate(0); opacity: 1; }
+  60% { transform: translateY(-3px) rotate(2deg); opacity: 1; }
+  68%, 100% { transform: translateY(0) rotate(0); opacity: 1; }
+}
+
+/* 玫瑰金拧盖（替换原木塞） */
+.lid-wood {
+  position: relative;
+  width: 58px;
+  height: 18px;
+  background: linear-gradient(to bottom, #f9e1d9 0%, #e0b4a4 40%, #c48b79 100%);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(160, 90, 70, 0.35),
+    0 -2px 5px rgba(120, 80, 60, 0.12);
+}
+
+.lid-wood::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent 3px, rgba(0, 0, 0, 0.07) 3px, rgba(0, 0, 0, 0.07) 5px);
+}
+
+/* 罐内已有糖果（铺底，带糖纸迷你糖） */
+.jar-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px 3px;
+  padding: 8px 6px 10px;
+}
+
+/* 罐内铺底的迷你带糖纸糖，与落入的新糖同款同尺寸 */
+.jar-fill-candy {
+  position: relative;
+  width: 30px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jar-fill-candy .core {
+  width: 15px;
+  height: 15px;
+}
+
+.jar-fill-candy .tail {
+  width: 18px;
+  height: 24px;
+}
+
+.jar-fill-candy .tail.left {
+  left: -1px;
+  clip-path: polygon(0 6%, 16% 28%, 0 50%, 16% 72%, 0 94%, 72% 58%, 100% 52%, 100% 48%, 72% 42%);
+}
+
+.jar-fill-candy .tail.right {
+  right: -1px;
+  clip-path: polygon(100% 6%, 84% 28%, 100% 50%, 84% 72%, 100% 94%, 28% 58%, 0% 52%, 0% 48%, 28% 42%);
+}
+
+/* 落入的新糖（扭结糖纸包裹糖果），与罐内糖同款迷你尺寸 */
+.sugar-wrapper {
+  position: absolute;
+  left: 50%;
+  margin-left: -16px;
+  bottom: 6px;
+  width: 32px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: jar-sugar-drop 3.6s forwards;
+}
+
+@keyframes jar-sugar-drop {
+  0% { transform: translateY(-150px) scale(0.7) rotate(-16deg); opacity: 0; }
+  20% { transform: translateY(-75px) scale(1.02) rotate(-6deg); opacity: 1; }
+  48% { transform: translateY(-10px) scale(1.04) rotate(3deg); opacity: 1; }
+  64%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+}
+
+.wrapped-candy {
+  position: relative;
+  width: 30px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-15deg);
+}
+
+.wrapped-candy .core {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.wrapped-candy .core::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 6px;
+  height: 3px;
+  background: rgba(255, 255, 255, 1);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  z-index: 5;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+}
+
+.wrapped-candy .core::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.6) 23%, transparent 26%),
+    radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.7) 0%, transparent 15%);
+  box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.8);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.wrapped-candy .tail {
+  position: absolute;
+  width: 18px;
+  height: 24px;
+  z-index: 1;
+  filter: drop-shadow(0 1px 3px rgba(120, 100, 80, 0.18));
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.85) 10%, transparent 25%),
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 1) 0%, transparent 12%),
+    conic-gradient(from 225deg at 70% 50%,
+      rgba(255, 255, 255, 0.1) 0deg, rgba(255, 255, 255, 0.9) 15deg, rgba(255, 255, 255, 0.25) 30deg, rgba(255, 255, 255, 1) 45deg,
+      rgba(255, 255, 255, 0.25) 60deg, rgba(255, 255, 255, 0.9) 75deg, rgba(255, 255, 255, 0.1) 90deg, transparent 91deg),
+    repeating-linear-gradient(60deg, transparent 0, transparent 2px, rgba(255, 255, 255, 0.85) 3px, rgba(255, 255, 255, 0.25) 4px, transparent 5px),
+    var(--tail-tint, rgba(255, 255, 255, 0));
+}
+
+.wrapped-candy .tail.left {
+  left: -1px;
+  clip-path: polygon(0 6%, 16% 28%, 0 50%, 16% 72%, 0 94%, 72% 58%, 100% 52%, 100% 48%, 72% 42%);
+}
+
+.wrapped-candy .tail.right {
+  right: -1px;
+  clip-path: polygon(100% 6%, 84% 28%, 100% 50%, 84% 72%, 100% 94%, 28% 58%, 0% 52%, 0% 48%, 28% 42%);
+}
+
+/* 糖果核心颜色：按 accent 映射 */
+.candy-accent-rose .core {
+  background:
+    radial-gradient(circle at 75% 75%, rgba(255, 210, 220, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 143, 163, 0.8) 0%, rgba(180, 20, 50, 0.95) 100%);
+  box-shadow: inset -5px -5px 10px rgba(120, 10, 30, 0.9), inset 4px 4px 8px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(255, 143, 163, 0.4);
+}
+
+.candy-accent-blue .core {
+  background:
+    radial-gradient(circle at 75% 75%, rgba(205, 230, 255, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 180, 235, 0.85) 0%, rgba(35, 80, 150, 0.95) 100%);
+  box-shadow: inset -5px -5px 10px rgba(25, 55, 105, 0.9), inset 4px 4px 8px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(120, 180, 235, 0.4);
+}
+
+.candy-accent-sage .core {
+  background:
+    radial-gradient(circle at 75% 75%, rgba(220, 245, 220, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(150, 205, 150, 0.85) 0%, rgba(70, 130, 80, 0.95) 100%);
+  box-shadow: inset -5px -5px 10px rgba(45, 90, 55, 0.9), inset 4px 4px 8px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(150, 205, 150, 0.4);
+}
+
+.candy-accent-cranberry .core {
+  background:
+    radial-gradient(circle at 75% 75%, rgba(255, 215, 220, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(220, 100, 120, 0.85) 0%, rgba(150, 30, 60, 0.95) 100%);
+  box-shadow: inset -5px -5px 10px rgba(100, 15, 35, 0.9), inset 4px 4px 8px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(220, 100, 120, 0.4);
+}
+
+.candy-accent-teal .core {
+  background:
+    radial-gradient(circle at 75% 75%, rgba(200, 245, 240, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(110, 200, 195, 0.85) 0%, rgba(20, 120, 115, 0.95) 100%);
+  box-shadow: inset -5px -5px 10px rgba(15, 80, 75, 0.9), inset 4px 4px 8px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(110, 200, 195, 0.4);
+}
+
+.candy-accent-neutral .core {
+  background:
+    radial-gradient(circle at 75% 75%, rgba(240, 235, 225, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(200, 190, 175, 0.85) 0%, rgba(140, 128, 112, 0.95) 100%);
+  box-shadow: inset -5px -5px 10px rgba(95, 85, 72, 0.9), inset 4px 4px 8px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(200, 190, 175, 0.4);
+}
+
+/* 糖纸彩色晕染：按 accent 给扭结糖纸染色，让糖纸更明显 */
+.candy-accent-rose .tail { --tail-tint: rgba(255, 143, 163, 0.45); }
+.candy-accent-blue .tail { --tail-tint: rgba(120, 180, 235, 0.45); }
+.candy-accent-sage .tail { --tail-tint: rgba(150, 205, 150, 0.45); }
+.candy-accent-cranberry .tail { --tail-tint: rgba(220, 100, 120, 0.45); }
+.candy-accent-teal .tail { --tail-tint: rgba(110, 200, 195, 0.45); }
+.candy-accent-neutral .tail { --tail-tint: rgba(200, 190, 175, 0.45); }

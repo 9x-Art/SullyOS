@@ -1,0 +1,11 @@
+export { createBlobStore } from "./store.js";
+export { createIdbAdapter } from "./idb-adapter.js";
+export { hashBlob } from "./content-scan.js";
+export type StorageAdapter = import("./store.js").StorageAdapter;
+export type GcOptions = import("./gc.js").GcOptions;
+export type GcResult = import("./gc.js").GcResult;
+export type ContentScanOptions = import("./content-scan.js").ContentScanOptions;
+export type ContentScanResult = import("./content-scan.js").ContentScanResult;
+export type DuplicateGroup = import("./content-scan.js").DuplicateGroup;
+export { DEFAULT_PREFIX, extractRefs } from "./token.js";
+export { dataUrlToBlob, blobToDataUrl } from "./dataurl.js";

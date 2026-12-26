@@ -1,0 +1,15 @@
+# 豆包流式 ASR WebSocket 中继 Worker 部署配置（2026-12-06）
+# 用法：wrangler deploy --config worker/wrangler.doubao-asr.toml
+# 部署后把拿到的地址填进「设置 → 网络代理 (Worker)」，前端会自动拼 /doubao/asr。
+name = "sully-doubao-asr"
+main = "doubao-asr-entry.js"
+compatibility_date = "2026-03-01"
+compatibility_flags = ["enable_request_signal"]
+workers_dev = true
+
+# 如果你有自己的域名并想绑自定义路由，取消下面注释、改成你的域名：
+# workers_dev = false
+# routes = [{ pattern = "doubao-asr.你的域名.com/doubao/asr", zone_name = "你的域名.com" }]
+
+[observability]
+enabled = false

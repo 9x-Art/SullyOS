@@ -1,0 +1,28 @@
+# SullyOS 微信多角色 Bridge —— 微信侧消息中转后端（P0 骨架）。
+#
+# 通道：公众号沙箱测试号（无需备案/认证）。回调挂在她已有域名下
+# （workers.dev 在国内被 DNS 污染，同 room-relay 的处理）。
+#
+# 部署：
+#   1) wrangler d1 create sullyos-wx-bridge      # 拿到 database_id 填到下面
+#   2) wrangler deploy
+#   3) wrangler secret put WX_APPID / WX_SECRET / WX_TOKEN / WX_DEVICE_TOKEN
+#      WX_APPID/WX_SECRET = 测试号的 appID/appsecret
+#      WX_TOKEN           = 测试号「接口配置信息」里自己定的 Token（两端一致）
+#      WX_DEVICE_TOKEN    = 前端 Bridge App 拉取/回复用的设备令牌（随意生成一串）
+#
+# 回调地址（填到测试号「接口配置信息」URL）：
+#   https://chacha-memory.de5.net/wx/callback   （消息加解密选「明文模式」）
+
+name = "sullyos-wx-bridge"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+routes = [
+  { pattern = "chacha-memory.de5.net/wx/*", zone_name = "chacha-memory.de5.net" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sullyos-wx-bridge"
+database_id = "93cdc8dc-763f-43aa-a1b6-a24fd0b22099"   # 2026-11-27 创建（APAC）

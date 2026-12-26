@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@rei-standard/blob-store": ["vendor/@rei-standard/blob-store/dist/index.d.ts"]
+    },
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": [
+    "_us_upstream",
+    "_fw",
+    "node_modules",
+    "test/fixtures/friend-feed.tsx",
+    "test/fixtures/friend-feed-note.tsx",
+    "test/fixtures/friend-feed-share.tsx",
+    "utils/chatPreviewFixtures.ts",
+    "utils/friendFeedApp.test.ts",
+    "utils/friendFeedEmotion.test.ts",
+    "utils/friendFeedMain.test.ts",
+    "utils/friendFeedRealContent.test.ts",
+    "utils/friendFeedShare.test.ts",
+    "utils/friendFeedWeibo.test.ts",
+    "worker/weibo.test.ts"
+  ]
+}
